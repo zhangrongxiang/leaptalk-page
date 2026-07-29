@@ -1,0 +1,833 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+%
+% These are recommended to typeset algorithms but not required. See the subsubsection on algorithms. Remove them if you don't have algorithms in your paper.
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+%
+% These are recommended to typeset listings but not required. See the subsubsection on listing. Remove this block if you don't have listings in your paper.
+\usepackage{newfloat}
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},% footnotesize acceptable for monospace
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,% show line numbers, remove this entire line if you don't want the numbers.
+	aboveskip=0pt,belowskip=0pt,%
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+%
+% Recommended for better-looking tables
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+%
+% These are recommended to typeset listings but not required. See the subsubsection on listing. Remove this block if you don't have listings in your paper.
+\usepackage{newfloat}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},% footnotesize acceptable for monospace
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,% show line numbers, remove this entire line if you don't want the numbers.
+	aboveskip=0pt,belowskip=0pt,%
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+%
+% Recommended for better-looking tables and math
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{pifont}   % 用于显示打勾和打叉符号
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{makecell}
+\definecolor{ourslitebg}{RGB}{234,243,255}
+\definecolor{oursprobg}{RGB}{235,248,240}
+% 定义打勾和打叉的快捷命令
+\newcommand{\cmark}{\ding{51}} % 钩
+\newcommand{\xmark}{\ding{55}} % 叉
+\usepackage[utf8]{inputenc} % allow utf-8 input
+%
+%
+% Keep the \pdfinfo as shown here. There's no need
+% for you to add the /Title and /Author tags.
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+% DISALLOWED PACKAGES
+% \usepackage{authblk} -- This package is specifically forbidden
+% \usepackage{balance} -- This package is specifically forbidden
+% \usepackage{CJK} -- This package is specifically forbidden
+% \usepackage{float} -- This package is specifically forbidden
+% \usepackage{flushend} -- This package is specifically forbidden
+% \usepackage{fullpage} -- This package is specifically forbidden
+% \usepackage{geometry} -- This package is specifically forbidden
+% \usepackage{hyperref} -- This package is specifically forbidden
+% \usepackage{navigator} -- This package is specifically forbidden
+% (or any other package that embeds links such as navigator or hyperref)
+% \usepackage{indentfirst} -- This package is specifically forbidden
+% \usepackage{layout} -- This package is specifically forbidden
+% \usepackage{multicol} -- This package is specifically forbidden
+% \usepackage{nameref} -- This package is specifically forbidden
+% \usepackage{savetrees} -- This package is specifically forbidden
+% \usepackage{setspace} -- This package is specifically forbidden
+% \usepackage{stfloats} -- This package is specifically forbidden
+% \usepackage{tabu} -- This package is specifically forbidden
+% \usepackage{titlesec} -- This package is specifically forbidden
+% \usepackage{tocbibind} -- This package is specifically forbidden
+% \usepackage{ulem} -- This package is specifically forbidden
+% \usepackage{wrapfig} -- This package is specifically forbidden
+% DISALLOWED COMMANDS
+% \nocopyright -- Your paper will not be published if you use this command
+% \addtolength -- This command may not be used
+% \balance -- This command may not be used
+% \baselinestretch -- Your paper will not be published if you use this command
+% \clearpage -- No page breaks of any kind may be used for the final version of your paper
+% \columnsep -- This command may not be used
+% \newpage -- No page breaks of any kind may be used for the final version of your paper
+% \pagebreak -- No page breaks of any kind may be used for the final version of your paper
+% \pagestyle -- This command may not be used
+% \tiny -- This is not an acceptable font size.
+% \vspace{- -- No negative value may be used in proximity of a caption, figure, table, section, subsection, subsubsection, or reference
+% \vskip{- -- No negative value may be used to alter spacing above or below a caption, figure, table, section, subsection, subsubsection, or reference
+
+\setcounter{secnumdepth}{0} %May be changed to 1 or 2 if section numbers are desired.
+\nocopyright
+
+% The file aaai2027.sty is the style file for AAAI Press
+% proceedings, working notes, and technical reports.
+%
+
+% Title
+
+% Your title must be in mixed case, not sentence case.
+% That means all verbs (including short verbs like be, is, using,and go),
+% nouns, adverbs, adjectives should be capitalized, including both words in hyphenated terms, while
+% articles, conjunctions, and prepositions are lower case unless they
+% directly follow a colon or long dash
+\title{LeapTalk: Breaking the Latency–Quality Trade-off in Talking Head Generation}
+
+\author{
+    %Authors
+    % All authors must be in the same font size and format.
+    Rongxiang Zhang\textsuperscript{\rm 1,\rm 2}, 
+    Songhua Liu\textsuperscript{\rm 1}\corresponding
+}
+\affiliations{
+    %Afiliations
+    \textsuperscript{\rm 1}School of Artificial Intelligence, Shanghai Jiao Tong University\\
+    \textsuperscript{\rm 2}Harbin Institute of Technology\\
+    % If you have multiple authors and multiple affiliations
+    % use superscripts in text and roman font to identify them.
+    % For example,
+
+    % Sunil Issar\textsuperscript{\rm 2},
+    % J. Scott Penberthy\textsuperscript{\rm 3},
+    % George Ferguson\textsuperscript{\rm 4}\corresponding,
+    % Hans Guesgen\textsuperscript{\rm 5}
+    % Note that the comma should be placed after the superscript
+
+
+    % email address must be in roman text type, not monospace or sans serif
+    zrongxiang1@gmail.com, liusonghua@sjtu.edu.cn
+%
+% See more examples next
+}
+
+%Example, Single Author, ->> remove \iffalse,\fi and place them surrounding AAAI title to use it
+\iffalse
+\title{My Publication Title --- Single Author}
+\author {
+    Author Name
+}
+\affiliations{
+    Affiliation\\
+    Affiliation Line 2\\
+    name@example.com
+}
+\fi
+
+\iffalse
+%Example, Multiple Authors, ->> remove \iffalse,\fi and place them surrounding AAAI title to use it
+\title{My Publication Title --- Multiple Authors}
+\author {
+    % Authors
+    First Author Name\textsuperscript{\rm 1,\rm 2}\equalcontrib,
+    Second Author Name\textsuperscript{\rm 2}\equalcontrib,
+    Third Author Name\textsuperscript{\rm 1}\corresponding
+}
+\affiliations {
+    % Affiliations
+    \textsuperscript{\rm 1}Affiliation 1\\
+    \textsuperscript{\rm 2}Affiliation 2\\
+    firstAuthor@affiliation1.com, secondAuthor@affilation2.com, thirdAuthor@affiliation1.com
+}
+\fi
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Long-form and real-time talking-head generation remains challenging due to a latency-quality trade-off: inefficient multi-step diffusion prohibits streaming generation, whereas real-time autoregressive approaches suffer from error accumulation and identity drift. 
+To address this drawback, we propose LeapTalk, a novel framework that achieves stable and real-time talking-head generation with a single forward step, scaling to arbitrarily long videos. 
+At the heart of our approach lies a single-step bridge distillation scheme. 
+On the one hand, departing from the conventional \emph{noise-to-data} paradigm, we introduce a \emph{data-to-data} transport formulation based on a Brownian bridge. 
+Anchored by a persistent reference, this strategy effectively mitigates identity drift and enhances long-term temporal stability. 
+On the other hand, to enable smooth knowledge transfer from a pre-trained diffusion teacher to the student bridge model, we explore a heterogeneous distillation framework with an SNR-aligned time transformation $\Phi(\tau)$, which bridges the functional discrepancy between the two models.  
+Moreover, we propose an audio-driven classifier-free guidance mechanism to maintain fine-grained lip synchronization under extreme step reduction. 
+Extensive experiments demonstrate that our method achieves high-fidelity and temporally consistent video generation with only \textbf{1 step} at up to \textbf{\textit{200 FPS}}, significantly outperforming existing approaches in both efficiency and stability.  \textbf{Project Page:} \url{https://zhangrongxiang.github.io/leaptalk-page/}
+\end{abstract}
+
+% Uncomment the following to link to your code, datasets, an extended version or similar.
+% You must keep this block between (not within) the abstract and the main body of the paper.
+% Make sure that you do not de-anonymize yourself with these links.
+
+
+\section{Introduction}
+ % Diffusion Transformers (DiT) ~\citep{gao2025wan,zhong2025anytalker,guo2024liveportrait,yang2025infinitetalk} have significantly expanded the frontier of audio-driven avatar video generation.
+Audio-driven avatar video generation seeks to produce photorealistic human-centric videos conditioned on a reference image and an audio signal, where facial expressions and body motions are temporally synchronized with speech ~\citep{tu2025stableavatar,weng2026eartalkingendtoendgptstyleautoregressive}.
+This capability enables a wide range of applications, including digital humans, virtual assistants, and content creation in film and media. However, translating these capabilities into practical, real-time systems remains challenging.
+
+Despite promising performance, we notice that existing methods face a fundamental trade-off between \textit{latency} and \textit{generation quality.}
+ \textbf{ (a) High latency and limited length.} Diffusion-based approaches~\citep{gao2025wan,zhong2025anytalker,guo2024liveportrait,yang2025infinitetalk,tu2025stableavatar}. remain computationally expensive due to iterative denoising, typically generating only short clips (5--10s). 
+Although methods like StableAvatar~\citep{tu2025stableavatar} enable long-form synthesis, they operate in an offline manner and cannot support real-time interaction.
+\textbf{(b) Error accumulation.} To improve efficiency, autoregressive methods~\citep{shen2025soulx,yu2026soulxflashheadoracleguidedgenerationinfinite,huang2025selfforcing,mazumdar2026temposyncdiffdistilledtemporallyconsistentdiffusion} convert multi-step diffusion into few-step models via distillation techniques and adopt streaming generation. 
+However, their reliance on previously generated frames introduces exposure bias, causing errors to accumulate over time and leading to identity corruption and degraded visual quality in long sequences~\citep{zhu2026causalforcingautoregressivediffusion,yu2026soulxflashheadoracleguidedgenerationinfinite,chern2025livetalk}.
+\textbf{(c) Loss of facial details.}  While distribution matching distillation (DMD)~\citep{yin2024one} improves efficiency and partially mitigates exposure bias~\citep{zhu2026causalforcingautoregressivediffusion,chern2025livetalk}, it reduces sampling steps and sacrifices high-frequency details. 
+This results in degraded facial dynamics, particularly inaccurate or ambiguous lip synchronization under few-step settings. In summary, diffusion processes achieve high visual fidelity but suffer from prohibitive latency, while  autoregressive streaming approaches often compromise long-term stability and fine-grained details.
+\begin{figure*}[t]
+  \includegraphics[width=\textwidth]{fig/teaser.pdf}
+\caption{\textbf{Overview of LeapTalk.} Given audio and a reference image, our method enables open-ended streaming talking-head generation with consistent identity. It achieves \textbf{1-step} inference per chunk at up to \textbf{200 FPS}, delivering up to $\mathbf{15000\times}$ speedup while maintaining strong lip-sync accuracy.}
+  \label{fig:teaser}
+\end{figure*}
+
+To address this trade-off, we propose \textbf{LeapTalk}, a bridge-based autoregressive framework for real-time talking-head generation. 
+LeapTalk is, to our knowledge, the first approach that enables stable open-ended and real-time streaming talking head generation, where each video chunk is synthesized in  \textbf{1 step} while preserving accurate lip synchronization, fine-grained facial details, and strong identity consistency.
+
+Our key insight is to reformulate talking-head generation as a \emph{data-to-data} transport process via a Brownian bridge model, implemented through a novel \emph{Bridge Forcing} paradigm.
+By introducing a persistent visual anchor $\mathcal{I}$ as the starting point of generation, the trajectory is grounded to a fixed identity reference, substantially mitigating long-term drift and error accumulation.
+To enable efficient training under heterogeneous generative paradigms, we propose a \emph{heterogeneous DMD} scheme that distills a flow-matching~\citep{lipman2023flowmatchinggenerativemodeling} teacher into a bridge student, where a time transformation function aligns their signal-to-noise ratios for score matching. 
+Finally, to preserve fine-grained facial dynamics under few-step generation, we introduce an \emph{audio-driven classifier-free guidance (CFG) augmentation}, which enhances lip-sync accuracy and enhance motion diversity, prevents detail collapse and static motion in one-step generation.
+In summary, our key contributions include:
+\begin{itemize}
+\item We propose \textbf{LeapTalk}, a real-time, streaming talking-head generation framework that achieves \textbf{stable one-step inference} with up to \textbf{200 FPS} on a single GPU, while maintaining high visual fidelity and long-term identity consistency.
+
+\item We reformulate talking-head generation as a \textbf{\emph{data-to-data}} transport problem via a Brownian bridge mathematical formulation, and introduce Bridge Forcing to reduce error accumulation and identity drift in autoregressive generation.
+
+% \item We develop a heterogeneous DMD scheme to distill a flow-matching teacher into a Brownian-bridge student, and resolve trajectory mismatch via an SNR-aligned time transformation $\Phi(\tau)$, enabling stable and well-defined score-based optimization. 
+\item We propose a heterogeneous DMD framework to distill a flow-matching teacher into a Brownian-bridge student including two key components: \textbf{(i) an SNR-aligned time transformation $\Phi(\tau)$} that resolves trajectory mismatch and enables well-defined score matching, and \textbf{(ii) an audio-driven CFG augmentation mechanism} that preserves motion quality under few-step generation.
+\item  Extensive experiments demonstrate that our bridge-based method achieves competitive or superior performance across multiple benchmarks, while significantly improving efficiency and enabling high-quality, open-ended generation in the extreme one-step regime.
+\end{itemize}
+
+% \begin{table}[htbp]
+% \centering
+% \caption{Comparison of audio-driven talking head generation methods. 
+% We compare key properties related to the latency--consistency trade-off. 
+% Our method uniquely achieves real-time streaming, long-term stability, and infinite generation with only \textbf{1 step} per chunk.}
+% \label{table_diff_model_comparison}
+
+% \setlength{\tabcolsep}{3.5pt}
+% \small
+
+% \begin{tabular}{l|cccc|c}
+% \toprule
+% \textbf{Method} 
+% & \shortstack{Stream} 
+% & \shortstack{Real\\Time} 
+% & \shortstack{Inf\\len} 
+% & \shortstack{Long-term \\ Stability} 
+% & \textbf{Size} \\
+% \midrule
+
+% StableAvatar & \redxmark & \redxmark & \greencheck & \greencheck & 1.3B \\
+% SadTalker & \greencheck & \greencheck & \greencheck & \redxmark & 0.2B \\
+% Aniportrait & \redxmark & \redxmark & \greencheck & \redxmark & 1.7B \\
+% EchoMimicV3 & \greencheck & \redxmark & \redxmark & \redxmark & 1.3B \\
+% Ditto & \greencheck & \greencheck & \greencheck & \redxmark & 0.2B \\
+% Hallo3 & \greencheck & \redxmark & \redxmark & \redxmark & 5B \\
+% Sonic & \redxmark & \redxmark & \greencheck & \redxmark & 1.5B \\ 
+% SoulX-FlashHead & \greencheck & \greencheck & \greencheck & \redxmark & 1.3B \\ 
+
+% \hline
+% \\[-0.8em]
+
+% \rowcolor{gray!10}
+% \textbf{LeapTalk (OURS)} & \greencheck & \greencheck & \greencheck & \greencheck & \textbf{1.3B} \\
+
+% \bottomrule
+% \end{tabular}
+% \end{table}
+% \begin{table}[htbp]
+% \centering
+% \caption{Comparison of audio-driven talking head generation methods. 
+% We compare key properties related to the latency--consistency trade-off. 
+% Our method uniquely achieves real-time streaming, long-term stability, and infinite generation  with only\textbf{ 1 step }per chunk.}
+% \label{table_diff_model_comparison}
+% \begin{tabular}{l|cccc|l}
+% \toprule
+% \textbf{Method} & Stream & Real-Time & Inf-len & Long-term Stability & \textbf{Size} \\
+% \midrule
+% StableAvatar~\citep{tu2025stableavatar} & \redxmark & \redxmark & \greencheck & \greencheck & 1.3B \\
+% SadTalker~\citep{zhang2023sadtalker}     & \greencheck & \greencheck & \greencheck & \redxmark & 0.2B \\
+% Aniportrait~\citep{wei2024aniportrait}   & \redxmark & \redxmark & \greencheck & \redxmark & 1.7B \\
+% EchoMimicV3~\citep{chen2025echomimic}   & \greencheck & \redxmark & \redxmark & \redxmark & 1.3B \\
+% Ditto~\citep{li2024ditto}         & \greencheck & \greencheck & \greencheck & \redxmark & 0.2B \\
+% Hallo3~\citep{cui2025hallo3}        & \greencheck & \redxmark & \redxmark & \redxmark & 5B \\
+% Sonic~\citep{ji2025sonic}         & \redxmark & \redxmark & \greencheck & \redxmark & 1.5B \\ 
+% SoulX-FlashHead~\citep{yu2026soulxflashheadoracleguidedgenerationinfinite} & \greencheck & \greencheck & \greencheck & \redxmark & 1.3B \\ 
+% \hline
+% \\[-0.8em]
+% \rowcolor{gray!10}
+% \textbf{LeapTalk (OURS)} & \greencheck & \greencheck & \greencheck & \greencheck & \textbf{1.3B} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% This task requires the model to faithfully preserve identity while producing temporally coherent motion that is tightly synchronized with the input audio. 
+% Practical deployments further impose stringent constraints, including low latency, real-time responsiveness, and precise lip synchronization, making both efficiency and controllability critical.
+
+% However, existing diffusion-based approaches 
+
+% \section{Submission of papers to NeurIPS 2026}
+
+
+% Please read the instructions below carefully and follow them faithfully.
+
+
+% \subsection{Style}
+
+
+% Papers to be submitted to NeurIPS 2026 must be prepared according to the
+% instructions presented here. Papers may only be up to {\bf nine} pages long, including figures. \textbf{Papers that exceed the page limit will not be reviewed (or in any other way considered) for presentation at the conference.}
+% Additional pages \emph{containing acknowledgments, references, checklist, and optional technical appendices} do not count as content pages. 
+
+
+% The margins in 2026 are the same as those in previous years.
+
+
+% Authors are required to use the NeurIPS \LaTeX{} style files obtainable at the NeurIPS website as indicated below. Please make sure you use the current files and not previous versions. Tweaking the style files may be grounds for desk rejection.
+
+
+% \subsection{Retrieval of style files}
+
+
+% The style files for NeurIPS and other conference information are available on the website at
+% \begin{center}
+%   \url{https://neurips.cc}.
+% \end{center}
+% % The file \verb+neurips_2026.pdf+ contains these instructions and illustrates the various formatting requirements your NeurIPS paper must satisfy.
+
+
+% The only supported style file for NeurIPS 2026 is \verb+neurips_2026.sty+, rewritten for \LaTeXe{}. \textbf{Previous style files for \LaTeX{} 2.09,  Microsoft Word, and RTF are no longer supported.}
+
+
+% The \LaTeX{} style file contains three optional arguments: 
+% \begin{itemize}
+% \item \verb+final+, which creates a camera-ready copy, 
+% \item \verb+preprint+, which creates a preprint for submission to, e.g., arXiv, \item \verb+nonatbib+, which will not load the \verb+natbib+ package for you in case of package clash.
+% \end{itemize}
+
+
+% \noindent\textbf{Preprint option}
+% If you wish to post a preprint of your work online, e.g., on arXiv, using the NeurIPS style, please use the \verb+preprint+ option. This will create a nonanonymized version of your work with the text ``Preprint. Work in progress.'' in the footer. This version may be distributed as you see fit, as long as you do not say which conference it was submitted to. Please \textbf{do not} use the \verb+final+ option, which should \textbf{only} be used for papers accepted to NeurIPS.
+
+
+% At submission time, please omit the \verb+final+ and \verb+preprint+ options. This will anonymize your submission and add line numbers to aid review. Please do \emph{not} refer to these line numbers in your paper as they will be removed during generation of camera-ready copies.
+
+
+% The file \verb+neurips_2026.tex+ may be used as a ``shell'' for writing your paper. All you have to do is replace the author, title, abstract, and text of the paper with your own.
+
+
+% The formatting instructions contained in these style files are summarized in Sections \ref{gen_inst}, \ref{headings}, and \ref{others} below.
+% \section{Related Works}
+% \subsection{Long Video Generation}
+% Most video generation models~\citep{sora,zheng2024open,wan2025wan,gao2025wan} are limited to short clips (5--10 seconds), and extending them to longer durations without drift remains challenging. Early methods~\citep{qiu2023freenoise,kim2024fifo} rely on training-free noise rescheduling, while later works~\citep{chen2024diffusionforcingnexttokenprediction,ruhe2024rollingdiffusionmodels} simulate inference-time corruption during training. Other approaches explore architectural and training strategies such as next-frame prediction, causal attention, and rollout-based learning~\citep{zhang2025framepackv1,zhang2025framepack,huang2025selfforcing,zhu2026causalforcingautoregressivediffusion,li2025stablevideoinfinityinfinitelength,guo2025endtoendtrainingautoregressivevideo}. However, these methods still suffer from drift over long sequences. Moreover, they are primarily designed for text-to-video tasks and do not transfer well to audio-driven talking-head generation due to a significant domain gap.
+% \subsection{Audio-driven Talking Head Generation}
+% Audio-driven talking head generation has achieved remarkable visual fidelity with the advent of Diffusion Transformers (DiTs). However, DiT-based methods~\citep{chen2025echomimic,cui2025hallo3,gan2025omniavatar,wang2025fantasytalking,shen2023difftalk} can only generated a short clip and suffer from high latency due to the computational burden of multi-step denoising. While methods such as StableAvatar~\citep{tu2025stableavatar} enable infinite-length synthesis, they still operate entirely offline and cannot support interactive streaming. To bridge the latency gap, recent autoregressive approaches ~\citep{yu2026soulxflashheadoracleguidedgenerationinfinite,huang2025liveavatarstreamingrealtime,xiao2025knotforcingtamingautoregressive,wang2026restdiffusionbasedrealtimeendtoend} attempt high-speed streaming but inevitably suffer from error accumulation, identity drift, and detail degradation due to the flow-matching paradigm that starts from noise. 
+% % In contrast, our proposed LeapTalk framework fundamentally bypasses this latency-quality trade-off; by formulating the generation as a data-to-data transport via a Stochastic Residual Bridge, we enable perfectly stable, one-step, infinite-length generation that strictly preserves identity and high-frequency facial dynamics.
+\section{Preliminaries}
+\subsection{Probability Path Modeling and Rectified Flow}
+Probability-path models~\citep{NEURIPS2021_940392f5,lipman2023flowmatchinggenerativemodeling,liu2022flowstraightfastlearning} generate data by transporting a source distribution $p_0$ to a target distribution $p_1$ over continuous time. A common formulation is the SDE~\citep{song2021scorebasedgenerativemodelingstochastic}
+\begin{equation}\label{eq:sde}
+dX_t = v(X_t, t)\, dt + \sigma(t)\, dW_t,\quad t \in [0,1],
+\end{equation}
+where $X_0 \sim p_0$, $X_1 \sim p_1$, $v$ is the velocity field, $\sigma(t)$ controls diffusion strength, and $W_t$ is Brownian motion.
+
+Rectified Flow~\citep{liu2022flowstraightfastlearning} is the deterministic limit of Eq.~\ref{eq:sde} with $\sigma(t)=0$. It typically transports Gaussian noise $x_0\sim\mathcal{N}(0,I)$ to data $x_1\sim p_1$ along
+\begin{equation}
+    x_t=(1-t)x_0+tx_1.
+\end{equation}
+The corresponding target velocity is constant: $u_t=x_1-x_0$. 
+
+\subsection{Brownian Bridge}
+ Instead of starting from pure noise, Brownian bridge connects two fixed endpoints $(x_0,x_1)$ while retaining stochasticity along the path. Conditioned on $x_0 \sim p_0$ and $x_1 \sim p_1$, the intermediate state follows
+\begin{equation}\label{bb}
+X_t \mid _{(x_0, x_1)} \sim \mathcal{N}\left((1-t)x_0+t x_1,\; t(1-t)I\right).
+\end{equation}
+Equivalently, samples can be written as
+\begin{equation}{\label{bl}}
+    X_{t} = (1 - t) X_0 + t X_1 + \sqrt{t(1 - t)} \epsilon, \quad t \in [0,1],
+\end{equation}
+where $\epsilon \sim \mathcal{N}(0,I)$. The bridge preserves both endpoints while injecting uncertainty only in the middle of the trajectory, making it effective for paired data-to-data problems~\citep{tan2025vision}. Its conditional velocity field is
+\begin{equation}
+u_t(X_t \mid x_0, x_1) = \frac{x_1 - X_t}{1 - t}.
+\end{equation}
+A neural network $v_\theta(X_t,t)$ can then be trained by velocity matching:
+\begin{equation}
+\label{eq:bridgeloss}
+\mathcal{L}(\theta) = \mathbb{E}_{(x_0, x_1),\, t,\, X_t} 
+\left[
+\left\| v_\theta(X_t, t) - \frac{x_1 - X_t}{1 - t} \right\|^2
+\right],
+\end{equation}
+where $t \sim \mathcal{U}(0,1)$ and $X_t$ is sampled from Eq.~\ref{bl}. 
+
+Prior bridge-based generative models~\citep{wang2025framebridge, tan2025vision} have demonstrated the effectiveness of Brownian bridge formulations, but they still rely on multi-step sampling and offline inference. In contrast, LeapTalk achieves bridge-based stable one-step streaming generation with strong long-term consistency via heterogeneous distillation.
+% In contrast, the Brownian Bridge introduces stochasticity (typically set as $\sigma(t) = 1$) while preserving endpoint constraints. Conditioned on $(x_0,x_1)$, the intermediate state follows 
+% \begin{equation} \label{bb} X_t \mid (x_0,x_1) \sim \mathcal{N}\big((1-t)x_0 + t x_1,\; t(1-t)I\big), \end{equation}
+% with conditional drift 
+% \begin{equation} u_t(X_t \mid x_0,x_1)=\frac{x_1 - X_t}{1-t}. \end{equation} 
+% Brownian Bridges are particularly effective for\textbf{ data-to-data} transport problems, where paired samples $(x_0, x_1)$ are drawn from source and target distributions, respectively. 
+
+
+% \subsection{Brownian Bridge for Identity-Consistent Talking Head Generation} \label{sec:derivation} 
+% According to Eq.~(\ref{bb}), the Brownian Bridge can be written as 
+% \begin{equation}\label{bl} X_{\tau} = (1 - \tau) X_0 + \tau X_1 + s \sqrt{\tau(1 - \tau)} \epsilon, \quad \epsilon \sim \mathcal{N}(0, I). \end{equation} 
+% This formulation assumes that $X_0$ and $X_1$ are independent. However, this assumption breaks in talking-head generation, where frames share strong structural consistency and differ primarily in motion. To account for this, we adopt a residual parameterization by setting $X_0=\mathcal{I}$ and $X_1=\mathcal{I}+\Delta$, where $\mathcal{I}$ is the reference image and $\Delta$ denotes motion. Substituting into Eq.~(\ref{bl}) yields 
+% \begin{equation}
+% X_t \mid _{(\mathcal{I}, \Delta)} \sim \mathcal{N}\big(\mathcal{I} + t\Delta,\; t(1-t)I\big),
+% \end{equation}
+% with reparameterization
+% \begin{equation}
+% \label{bb}
+% X_t = \mathcal{I} + t\Delta + s\sqrt{t(1-t)}\,\epsilon,\quad \epsilon\sim\mathcal{N}(0,I).
+% \end{equation}
+
+% The corresponding velocity field is
+% $\frac{(\mathcal{I}+\Delta)-X_t}{1-t}$.
+% This defines a \emph{Stochastic Residual Bridge}, where interpolation is performed only in the residual space while the identity $\mathcal{I}$ remains fixed. 
+% This formulation enforces some properties: 
+% \textbf{(1) Persistent identity anchoring.}
+% The reference image $\mathcal{I}$ appears as an constant component with coefficient $1$ for all $\tau$, ensuring that identity and background remain stable throughout the trajectory; 
+% \textbf{(2) Stable few-step generation.} trajectories start from clean data rather than noise, enabling stable few-step generation.
+
+
+
+
+\section{Methods}
+
+\subsection{Reference-Anchored  Bridge Forcing}
+\label{sec:reference_anchored_ar}
+
+\noindent\textbf{Limitations of Noise-to-Data Autoregressive Diffusion.}
+Following the formulations of recent works~\citep{huang2025selfforcing, zhu2026causalforcingautoregressivediffusion}, standard autoregressive (AR) video diffusion models factorize the joint distribution of a sequence $X^{1:L}$ into a product of conditional distributions:
+\begin{equation}
+    p(X^{1:L}) = \prod_{k=1}^{K} p(C_k \mid C_{<k}, \mathbf{c}_k),
+\end{equation}
+where each chunk $C_k$ is generated via noise-to-data flow matching from Gaussian noise conditioned on $C_{<k}$. 
+Such repeated reconstruction from noise leads to error accumulation, causing identity drift and visual degradation in long sequences.
+
+
+\noindent\textbf{Motivation.}
+In talking-head generation, frames share identity and differ mainly in motion, which motivates modeling generation as a \textbf{\emph{data-to-data}} transport from the reference image $\mathcal{I}$ to target frames.
+
+We propose \textbf{Bridge Forcing}, which replaces noise-to-data reconstruction with a reference-anchored Brownian Bridge. The AR process becomes
+\begin{equation}
+    p(X^{1:L}) = \prod_{k=1}^{K} p(C_k \mid C_{<k}, \mathcal{I}, \mathbf{c}_k),
+\end{equation}
+where each chunk following the bridge trajectory (Eq.~\ref{bl}) from the reference image $\mathcal{I}$ to target frame $X_1$ :
+\begin{equation}
+{X}^{(n)}_t = (1-t)\mathcal{I} + t X_1 + \sqrt{t(1-t)}\,\epsilon,\quad \epsilon \sim \mathcal{N}(0,I).
+\end{equation}
+
+
+\noindent\textbf{Chunk Construction under Bridge Forcing.}
+For each chunk, we initialize the sequence by repeating the reference image $\mathcal{I}$ across all frames, ensuring a clean and identity-consistent starting point. To maintain temporal continuity, we replace the first $K$ frames with the last $K$ frames from the previous chunk, which serve as motion prefix. The resulting chunk input is constructed as
+\begin{equation}
+C_k^{\text{in}} = \big[\, C_{k-1}^{(L-K+1:L)},\; \underbrace{\mathcal{I}, \ldots, \mathcal{I}}_{L-K} \,\big],
+\end{equation}
+where $C_{k-1}^{(L-K+1:L)}$ denotes the last $K$ frames of the previous chunk. This design preserves motion continuity while anchoring identity at every chunk.
+Formally, let $\mathbf{X}^{(n-1)}$ denote the previous chunk and $\tilde{\mathbf{X}}^{(n)}$ the initialized sequence for the current chunk. The constructed input $\mathbf{X}^{(n)}$ is given by
+\begin{equation}
+\mathbf{X}^{(n)} = \big[
+\mathbf{X}^{(n-1)}_{T-K:T},\;
+\underbrace{\mathcal{I}, \dots, \mathcal{I}}_{T-K}
+\big],
+\end{equation}
+where $T$ is the chunk length. This prefix replacement design enforces identity preservation while enabling smooth temporal stitching between consecutive chunks.
+ \begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{fig/comparison.pdf}
+    \caption{\textbf{Comparison between conventional noise-to-data flow matching and our  Bridge Forcing paradigm.} The identity consistency is preserved along bridge process, while error accumulates in the forward diffusion process.}
+    \label{fig:bridge_comparison}
+\end{figure}
+
+
+\subsection{Heterogeneous Distribution Matching Distillation}
+% Real-time streaming inference necessitates autoregressive generation where the model predicts future frames based onits own history. To enable real-time performance, we initially adopt the Distribution Matching Distillation (DMD) framework to compress sampling steps.
+Real-time talking-head generation requires autoregressive generation with few-step (ideally 1 step) synthesis. We propose a heterogeneous DMD (See Figure ~\ref{fig:distill}) scheme with SNR-aligned time transformation and audio-driven CFG enables high-quality generation.
+
+\begin{figure*}[ht!]
+    \centering
+    \includegraphics[width=1\linewidth]{fig/aaaipipeline.pdf}
+    \caption{\textbf{Distillation pipeline of our approach.} 
+The one-step student generates frames conditioned on a static reference. 
+To enable stable distillation across heterogeneous processes, we apply a time transformation $t=\Phi(\tau)$ to align noise levels between the flow-matching teacher and the bridge-based student, allowing consistent score supervision and a well-defined DMD objective.}
+    \label{fig:distill}
+\end{figure*}
+\noindent\textbf{Time Transformation. }Standard Distribution Matching Distillation minimizes the Kullback–Leibler (KL) divergence, and the gradient takes the following form:
+\begin{equation}\label{eq:dmd_grad}
+\nabla_{\theta} \mathcal{L}_{\text{DMD-theory}} = \mathbb{E}_{z_t, \tau, \mathbf{x}_{\tau}} \left[ 
+- \left( s_{\text{cond}}^{\text{real}}(\mathbf{x}_{\tau}) - s_{\text{cond}}^{\text{fake}}(\mathbf{x}_{\tau}) \right) 
+\frac{\partial G_{\theta}}{\partial \theta} 
+\right].
+\end{equation}
+where $s_{\text{cond}}^{\text{real}}$ and $s_{\text{cond}}^{\text{fake}}$ denote the teacher and student score functions evaluated at the same noise level. And $G_\theta$ is the one-step generator.
+
+This formulation assumes that teacher and student share an identical forward process. In our setting, this assumption is violated: the teacher follows a flow-matching trajectory, while the student is defined on a Brownian bridge, resulting in mismatched noise levels at the same timestep. Consequently, the same timestep corresponds to different signal-to-noise ratios (SNRs), leading to inconsistent noise levels and rendering the score difference ill-defined.
+
+
+To resolve this issue,  we construct a time transformation function $\Phi(\tau)$ to align the two processes through SNR matching. 
+
+\begin{theorem}[SNR-aligned Time Transformation Function]
+Let $\text{SNR}_{\text{teacher}}(t)$ and $\text{SNR}_{\text{student}}(\tau)$ denote the SNR of the flow-matching teacher and the bridge student, respectively. There exists a monotonic time transformation $t = \Phi(\tau)$ that aligns the two processes such that
+\begin{equation}
+\text{SNR}_{\text{teacher}}(t) = \text{SNR}_{\text{student}}(\tau).
+\end{equation}
+The corresponding closed-form solution is given by
+\begin{equation}
+t = \Phi(\tau) = \frac{1}{1 + \sqrt{\frac{1-\tau}{\tau}}}.
+\end{equation}
+\end{theorem}
+The derivation is provided in Supplementary Material.
+
+This mapping enables consistent score evaluation across heterogeneous processes. Given an input, the student first predicts a one-step output $\hat{X}_1 = G_{\theta}(\cdot)$. We then construct intermediate states $\mathbf{x}_{\tau}$ along the Brownian bridge Eq.~\ref{bb}. 
+The corresponding teacher input is obtained via time alignment:
+\begin{equation}
+\mathbf{x}_{\Phi(\tau)} \sim \text{teacher process at } t=\Phi(\tau),
+\end{equation}
+ensuring both scores are evaluated under the same SNR.
+
+\noindent\textbf{Audio-driven Classifier-free Guidance (CFG) Augmentation.}
+While time alignment resolves the inconsistency across trajectories, few-step distillation—especially in the one-step regime—tends to suppress high-frequency dynamics, leading to degraded lip-sync and static motion. To compensate for this, we introduce a modification by \textbf{replacing the teacher score with a Classifier-free Guidance score:}
+\begin{equation}\label{eq:new_grad}
+\nabla_{\theta} \mathcal{L} = \mathbb{E} \left[ 
+- \left( s_{\text{cfg}}^{\text{real}}(\mathbf{x}_{\Phi(\tau)}) - s_{\text{cond}}^{\text{fake}}(\mathbf{x}_{\tau}) \right) 
+\frac{\partial G_{\theta}}{\partial \theta} 
+\right].
+\end{equation}
+
+Here, $s_{\text{cfg}}^{\text{real}}$ is defined as an audio-driven classifier-free guidance 
+$s_{\text{cfg}}^{\text{real}} 
+= s_{\text{cond}}^{\text{real}} 
++ (\alpha - 1)\left( s_{\text{cond}}^{\text{real}} - s_{\text{uncond}}^{\text{real}} \right)$, 
+where the unconditional branch is obtained using zero audio input, and $\alpha$ controls the guidance strength.
+
+Substituting $s_{\text{cfg}}^{\text{real}}$ into Eq.~(\ref{eq:new_grad}), we obtain the final DMD gradient:
+\begin{equation}
+\label{eq:dmd_final}
+\begin{aligned}
+\nabla_{\theta} \mathcal{L}_{\text{DMD}}
+&= \mathbb{E}\left[
+-\left(\Delta_{\text{DM}}+(\alpha-1)\Delta_{\text{CFG}}\right)
+\frac{\partial G_{\theta}}{\partial \theta}
+\right], \\
+\Delta_{\text{DM}}
+&= s_{\text{cond}}^{\text{real}}(\mathbf{x}_{\Phi(\tau)})
+- s_{\text{cond}}^{\text{fake}}(\mathbf{x}_{\tau}), \\
+\Delta_{\text{CFG}}
+&= s_{\text{cond}}^{\text{real}}(\mathbf{x}_{\Phi(\tau)})
+- s_{\text{uncond}}^{\text{real}}(\mathbf{x}_{\Phi(\tau)}).
+\end{aligned}
+\end{equation}
+
+Meanwhile, the fake score network is trained to match the  the student generator under the residual bridge trajectory. Specifically, given a generated sample, we construct intermediate states $\mathbf{X_{\tau}}$ constructed from Eq.~\ref{bb} and optimize the fake network $v_{\theta}(X_{\tau}, \tau)$ with the bridge loss in Eq.~\ref{eq:bridgeloss}
+where $X_1$ denotes the one-step output of the generator.
+This objective ensures that the fake network can serve as the student-side score function for subsequent distillation.
+
+\noindent\textbf{Bridge Training.}
+Given a reference $\mathcal{I}$, we construct the bridge state $\mathbf{x}_{\tau}$ and predict the velocity to obtain the one-step reconstruction:
+$
+\hat{\mathbf{x}}_0 = \mathbf{x}_{\tau} - \tau \, v_\theta(\mathbf{x}_{\tau}).
+$
+The student is trained to match a target endpoint $\mathbf{x}_0$ generated by the multi-step teacher. To emphasize facial and lip regions, we introduce a spatial weighting matrix:
+$
+\mathbf{W} = 1 +  \mathbf{M}_{\text{face}} +  \mathbf{M}_{\text{lip}},
+$
+where $\mathbf{M}_{\text{face}}$ and $\mathbf{M}_{\text{lip}}$ are binary masks obtained via Mediapipe~\citep{mediapipe}. 
+The weighted reconstruction loss is:
+$
+\mathcal{L}_{\text{rec}} = \mathbb{E} \left[ 
+ \mathbf{W} \odot \left\| \hat{\mathbf{x}}_0 - \mathbf{x}_0 \right\|_2^2 
+\right].
+$
+Following prior works~\citep{chadebec2025lbm}, we additionally apply a Learned Perceptual Image Patch Similarity (LPIPS)~\citep{Zhang_2018_CVPR} loss $\mathcal{L}_{\text{perc}}$. 
+The final objective is:
+\begin{equation}
+\mathcal{L} =  \mathcal{L}_{\text{DMD}} + \mathcal{L}_{\text{rec}} + \lambda_{\text{perc}} \mathcal{L}_{\text{perc}}.
+\label{eq:final_loss}
+\end{equation}
+
+To bridge the gap between training and inference, we adopt an autoregressive self-rollout strategy in Self-Forcing~\citep{huang2025selfforcing} where the model sequentially generates video chunks conditioned on its previously generated history under the bridge formulation. 
+% To bridge the gap between training and inference, following , we adopt an autoregressive self-rollout strategy. 
+% At each iteration, the model generates a short video chunk conditioned on its previously generated history under the bridge formulation, and we apply DMD supervision only to the newly generated chunk. In subsequent iterations, the model extends the sequence by appending new chunks conditioned on the cached history, forming a rolling generation process that mirrors inference-time autoregressive rollout.
+
+% In practice, the previously generated frames are detached from the computation graph and reused as a fixed causal context, while gradients are computed only for the current chunk. This design ensures that training remains memory-efficient and avoids OOM for backpropagation through long sequences. Moreover, by aligning training with inference dynamics, the model becomes robust to its own predictions, reducing train–test discrepancy. When combined with the reference-anchored bridge formulation, this strategy further prevents error accumulation from corrupting identity, as the generation is consistently grounded by the static reference $\mathcal{I}$.
+
+\noindent\textbf{Model Architecture.}
+Both the teacher and student model are built upon the Wan2.1-T2V-1.3B~\citep{wan2025wan} backbone, adopting a Diffusion Transformer to model spatio-temporal dynamics in latent space. To balance visual fidelity and efficiency, we employ two autoencoder variants: a 3D Conv-based WanVAE for the \textbf{Pro model}, and a lightweight 2D Conv-based TAEHV~\citep{BoerBohan2025TAEHV} for the \textbf{Lite model}, which reduces computation and memory with only minor quality degradation. For audio conditioning,  frame-aligned features are extracted from a pretrained Wav2Vec~\citep{baevski2020wav2vec} audio encoder and injecting them into the DiT via cross-attention.
+\section{Experiments}
+\noindent\textbf{Implementation Details.}
+In the  distillation stage, the learning rates are set to $1 \times 10^{-4}$ for the generator and $2 \times 10^{-6}$ for the fake score network, with an update ratio of 1:5. To better simulate long-term error accumulation, the generator produces up to $N=2$ history chunks during distillation. $\lambda_{\text{perc}}$ is set to $4$. The model is trained on the VividHead Dataset~\citep{yu2026soulxflashheadoracleguidedgenerationinfinite}, from which we choose the first frame as the reference image input. Unless otherwise specified, all experiments are performed on a single NVIDIA H200 GPU with a batch size of 1 with 10K iterations.  
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l c ccccccc ccccccc@{}}
+\toprule
+& & \multicolumn{7}{c}{HDTF} & \multicolumn{7}{c}{CelebV-HQ} \\
+\cmidrule(lr){3-9} \cmidrule(lr){10-16}
+Model & NFE 
+& FID$\downarrow$ & FVD$\downarrow$ & Sync-C$\uparrow$ & Sync-D$\downarrow$ & IQA$\uparrow$ & ASE$\uparrow$ & FPS$\uparrow$
+& FID$\downarrow$ & FVD$\downarrow$ & Sync-C$\uparrow$ & Sync-D$\downarrow$ & IQA$\uparrow$ & ASE$\uparrow$ & FPS$\uparrow$ \\
+\midrule
+
+StableAvatar     & 50 & 176 & 329 & 8.11 & 8.05 & 6.51 & 2.69 & 0.42 & 318 & 492 &4.73 & 8.61 & 5.42 & 3.30 & 0.42 \\
+Echomimic        & 30 & 722 & 981 & 5.32 & 10.02 & 6.16 & 2.29 & 0.52 & 642 & 1885 & 1.09 & 11.02 & 0.15 & 3.19 & 0.52 \\
+Hallo3           & 51 & 871 & 972 & 7.14 & 9.23 & 6.24 & 2.60 & 0.30 & 842 & 1104 & 2.49 & 8.85 & 5.23 & 3.22 & 0.29 \\
+FantasyTalking   & 30 & 459 & 884 & 6.33 & 9.41 & 6.13 & 2.45 & 0.15 & 544 & 1429 & 1.84 & 8.61 & 5.21 & 3.18& 0.15 \\
+OmniAvatar       & 50 & 168 & 623 & 3.10 & 12.36 & 6.32 & 2.68 & 0.18 & 351 & 923 & 1.25 & 10.03 & 5.39 & 3.27 & 0.16 \\
+Soulx-Flashhead  & 4  & \underline{30}  & 452 & 8.07 & 8.24 & \textbf{6.60} & \textbf{2.95} & 14.42 & 71  & 642 & 4.77 & 8.23 & \underline{5.57} & \textbf{3.35} & 14.42 \\
+\rowcolor{ourslitebg}
+\textbf{OURS (Lite)}      & {\textbf{1}}  & 38  & \underline{285} & \underline{8.14} & \underline{7.89} & 6.22 & 2.70 & \textbf{200} & \underline{47}  & \underline{456} & \underline{4.80} & \underline{8.22} & 5.51 & 3.33 & \textbf{200} \\
+\rowcolor{oursprobg}
+\textbf{OURS (Pro) }      & \textbf{1}  & \textbf{21} & \textbf{197} & \textbf{8.38} & \textbf{7.69} & \underline{6.53} & \underline{2.74} & \underline{55} 
+& \textbf{42} & \textbf{370} & \textbf{5.05} & \textbf{8.21} & \textbf{5.58} & \underline{3.34} & \underline{55} \\
+
+\bottomrule
+\end{tabular}
+\caption{Comparison on HDTF and CelebV-HQ datasets.}
+\label{tab:comparison}
+\end{table*}
+
+
+\noindent\textbf{Evaluation Metrics.}
+We compare LeapTalk with recent baselines, including SoulX-FlashHead~\citep{yu2026soulxflashheadoracleguidedgenerationinfinite}, StableAvatar~\citep{tu2025stableavatar}, EchoMimic~\citep{meng2025echomimicv3}, Hallo3~\citep{cui2025hallo3}, FantasyTalking~\citep{wang2025fantasytalking}, and OmniAvatar~\citep{gan2025omniavatar}, on 80 videos sampled from HDTF~\citep{zhang2021flow} and CelebV-HQ~\citep{zhu2022celebvhq}.
+For a fair comparison, all baselines are run under the same hardware and evaluation configuration, using identical input videos, resolution settings, and inference batch size. 
+We use FID~\citep{heusel2017gans} and FVD~\citep{unterthiner2019fvd} for frame quality, Sync-C/Sync-D~\citep{chung2016out} for audio-visual synchronization, and FPS for inference speed. Long-term identity consistency is measured by tracking DINOv2~\citep{oquab2023dinov2} similarity between each generated frame and the reference image.
+ \begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{fig/longvideo.pdf}
+    \caption{\textbf{Qualitative comparison on long-video streaming generation.} Frames are sampled from streaming rollouts at increasing time indices. The \textcolor{red}{red boxes} mark identity inconsistency and drift, and the \textcolor{blue}{blue boxes} mark slight or incorrect lip-sync. LeapTalk maintains stable identity and lip motion as generation proceeds.}
+    \label{fig:quali}
+\end{figure}
+
+\noindent\textbf{Quantitative Results.}
+Table~\ref{tab:comparison} shows that LeapTalk achieves strong quality while using only \textbf{1 NFE}. LeapTalk Pro obtains the best FID/FVD (21/197 on HDTF and 42/370 on CelebV-HQ) and the strongest lip-sync scores, while LeapTalk Lite reaches up to \textbf{200 FPS}. Figure~\ref{fig:dino} further evaluates identity consistency during streaming generation by tracking DINO similarity to the reference image. As time progresses, our model always keeps a high and stable similarity curve, whereas baselines such as OmniAvatar degrade noticeably. We also provide motion diversity variance analysis in the supplementary material. This sustained stability supports long-duration generation and suggests that our bridge method can be extended to open-ended and infinite generation with both high speed and stability.
+% Table~\ref{tab:comparison} presents the quantitative comparison on both HDTF and CelebV-HQ benchmarks. Our method achieves competitive or superior performance across most metrics while operating at an unprecedented efficiency. In particular, OURS Pro achieves the best lip-sync accuracy (Sync-C: 8.38 / 5.05) and strong naturalness (Sync-D: 7.69 / 8.21), demonstrating that the proposed audio-driven CFG augmentation effectively preserves fine-grained mouth dynamics even under extreme one-step generation. In terms of visual quality, our method obtains the lowest FID (21 / 42) and FVD (197 / 370), significantly surpassing autoregressive baselines such as SoulX-FlashHead, validating that the reference-anchored Bridge Forcing successfully eliminates long-term drift and stabilizes generation. Remarkably, our model requires only \textbf{1 NFE} while achieving up to \textbf{200 FPS}, far exceeding real-time constraints and outperforming all baselines by a large margin. These results clearly demonstrate that our approach breaks the conventional latency–quality trade-off, enabling high-fidelity, temporally consistent, and real-time talking head generation within a unified one-step framework.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fig/sim.pdf}
+    \caption{\textbf{DINO similarity over video time.} We plot the similarity between each generated frame and the reference image as streaming generation progresses. A flatter and higher curve indicates less identity drift over long-duration generation.}
+    \label{fig:dino}
+\end{figure}
+% Figure~\ref{fig:dino} plots the DINO similarity score as a function of video length to evaluate identity preservation over time. Despite operating in a single-step regime, our method maintains consistently high identity similarity throughout the sequence, remaining on par with the best-performing multi-step models. In contrast, several baselines exhibit clear degradation as generation progresses; for instance, OmniAvatar shows a significant downward trend, indicating accumulated identity drift. These results demonstrate that our reference-anchored bridge formulation effectively stabilizes long-term identity, preventing the gradual corruption commonly observed in autoregressive generation.
+
+\noindent\textbf{Qualitative Results.}
+Figure~\ref{fig:quali} reports qualitative comparisons under long-video streaming generation. As the frame index grows, baseline methods accumulate visible artifacts, drift from the reference identity, and exhibit unstable lip synchronization. In contrast, LeapTalk preserves identity, facial structure, and lip motion throughout the streaming process, showing stronger long-duration generation stability.
+Furthermore, compared with 4-step SoulX-FlashHead, our method maintains comparable quality with only \textbf{1 step} per chunk, while SoulX-FlashHead degrades significantly in the 1-step setting with noticeable identity drift.  This highlights the advantage of our bridge-based formulation for stable and efficient streaming open-ended generation.
+% Figure ~\ref{fig:quali} presents a qualitative comparison across multiple methods under long-form generation. Existing approaches exhibit distinct failure modes as sequence length increases. Specifically, OmniAvatar and FantasyTalking suffer from severe error accumulation, leading to progressive visual degradation and eventual collapse. Hallo3 demonstrates noticeable identity drift, where the subject’s appearance gradually deviates from the reference over time. EchoMimic, while relatively stable, produces inaccurate lip movements that are not well synchronized with the input audio. In contrast, our method maintains both visual stability and accurate lip synchronization throughout the entire sequence, without observable degradation. 
+
+% We further compare against SoulX-FlashHead under both 4-step and 1-step settings. Our model achieves high-quality generation with only a single step per chunk, producing results comparable to SoulX-FlashHead with 4 steps. Notably, when reduced to a 1-step regime, SoulX-FlashHead exhibits clear identity drift and instability, whereas our approach remains robust. These results highlight the effectiveness of our bridge-based formulation and heterogeneous distillation design in enabling stable, high-fidelity, and efficient long-form talking-head generation.
+
+% \begin{table*}[t]
+% \centering
+% \small
+% \begin{tabular}{c l c c c c c c}
+% \toprule
+% Dataset & Model & NFE & FID$\downarrow$ & FVD$\downarrow$ & Sync-C$\uparrow$ & Sync-D$\downarrow$ & FPS $\uparrow$ \\
+% \midrule
+
+% \multirow{8}{*}{HDTF}
+% & StableAvatar     & 50 & 376 & 529 & 7.09 & 8.25 & 0.42 \\
+% & Echomimic        & 30 & 722  & 981 & 5.32 & 10.02 & 0.52 \\
+% & hallo3           & 51 & 871 & 972 & 7.14 & 9.23 & 0.30 \\
+% & FantasyTalking   & 30 & 459 & 1084 & 6.33 & 9.41 & 0.15 \\
+% & OmniAvatar       & 50 & 168 & 623 & 3.10 & 12.36 & 0.18 \\
+% & Soulx-Flashhead  & 4  & 58 & 352 & 7.94 & 8.22 & 14.42 \\
+% & OURS (Lite)      & 1  & 52 & 482 & 8.17 & \underline{7.89} & \textbf{200} \\
+% & OURS (Pro)       & 1  & 30 & 317 & \textbf{8.38} & \textbf{7.69} & 55 \\
+% \midrule
+
+% \multirow{8}{*}{CelebV-HQ}
+% & StableAvatar     & 50 & 418 & 892 & 1.83 & 8.61 & 0.42 \\
+% & Echomimic        & 30 & 642 & 1885 & 1.09 & 11.02 & 0.52 \\
+% & hallo3           & 51 & 842 & 1104 & 2.49 & 8.85 & 0.29 \\
+% & FantasyTalking   & 30 & 544 & 1429 & 1.88 & 8.61 & 0.15 \\
+% & OmniAvatar       & 50 & 351 & 923 & 1.22 & 10.03 & 0.16 \\
+% & Soulx-Flashhead  & 4  & 71 & 642 & 3.70 & 8.22 & 14.42 \\
+% & OURS (Lite)      & 1  & 65 & 476 & 4.80 & \underline{8.22} & \textbf{200} \\
+% & OURS (Pro)       & 1  & 46 & 453 & \textbf{5.05} & \textbf{8.21} & 56 \\
+% \bottomrule
+% \end{tabular}
+% \caption{Comparison on HDTF and CelebV-HQ datasets.}
+% \label{tab:comparison}
+% \end{table*}
+
+\subsection{Ablation Study}
+We ablate the Pro model to quantify the contribution of each component. For the Brownian Bridge ablation, we keep the same model architecture and remove only the bridge formulation. As shown in Table~\ref{tab:ablation} and Figure~\ref{fig:visabi}, this causes severe degradation, increasing FID from $21$ to $217$ and reducing Sync-C from $8.38$ to $7.16$; visually, the generated identity drifts over time and the quality collapses into artifacts. This indicates that the identity-consistency improvement mainly comes from the  Brownian Bridge. Removing the SNR-aligned time transformation also harms fidelity (FID $378$) and produces blur, indicating that teacher-student noise alignment is necessary for heterogeneous DMD. Without audio-driven CFG, lip synchronization and motion quality drop substantially (Sync-C $4.34$, Sync-D $10.21$; Figure~\ref{fig:audiocfg}), showing its role in preserving fine-grained mouth dynamics under one-step inference.
+\begin{table}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{FID} & \textbf{Sync-C} & \textbf{Sync-D} \\
+\midrule
+LeapTalk                    & 21  & 8.38 & 7.69 \\
+w/o Brownian Bridge      & 217 & 7.16 & 11.05 \\
+w/o Time Transformation  & 378 & 7.84 & 8.13 \\
+w/o Audio-Driven CFG     & 162 & 4.34 & 10.21 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation study results.}
+\label{tab:ablation}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fig/ablation.pdf}
+    \caption{\textbf{Ablation results demonstrating the contribution of each component in our framework.}}
+    \label{fig:visabi}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{fig/audiocfg.pdf}
+    \caption{Visualization of ablation effects of audio-driven CFG.}
+    \label{fig:audiocfg}
+\end{figure}
+
+\subsection{Parameter Sensitivity Analysis}
+We analyze two key hyperparameters that control motion strength and reconstruction quality: the audio CFG scale $\alpha$ and the perceptual loss weight $\lambda_{\text{perc}}$ in Eq.~\ref{eq:final_loss}. As shown in Figure~\ref{fig:cfgsen}, increasing $\alpha$ improves lip-sync and motion expressiveness at first, but overly large guidance produces unnatural facial motion; a moderate value around $1.6$ achieves the best balance. Table~\ref{tab:lpipssensitivity} shows a similar non-monotonic trend for $\lambda_{\text{perc}}$: stronger perceptual supervision improves PSNR, SSIM, and LPIPS up to $\lambda_{\text{perc}}{=}4.0$, while $\lambda_{\text{perc}}{=}8.0$ degrades all metrics, indicating that excessive perceptual constraints destabilize visual quality. We therefore use $\alpha{=}1.6$ and $\lambda_{\text{perc}}{=}4.0$ as default settings. We also provide  analyses on chunk size and resolution in the supplementary material.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{fig/cfgsensi.pdf}
+    \caption{Sensitivity analysis of audio-driven CFG.}
+    \label{fig:cfgsen}
+\end{figure}
+\begin{table}
+\centering
+\small
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Metric & $\lambda_{\text{perc}}{=}0$ & $\lambda_{\text{perc}}{=}1.0$ & $\lambda_{\text{perc}}{=}2.0$ & $\lambda_{\text{perc}}{=}4.0$ & $\lambda_{\text{perc}}{=}8.0$ \\
+\midrule
+PSNR$\uparrow$ &  18.62 & 19.18 & \underline{19.30} & \textbf{19.70} & 17.31 \\
+SSIM$\uparrow$ &  0.625 & 0.683 & \underline{0.692} & \textbf{0.704} & 0.349 \\
+LPIPS$\downarrow$ &  0.203 & 0.197 & \underline{0.194} & \textbf{0.183} & 0.562 \\
+\bottomrule
+\end{tabular*}
+\caption{Perceptual loss weight sensitivity. \textbf{Bold}: best.}
+\label{tab:lpipssensitivity}
+\end{table}
+\section{User Study and Further Discussions}
+\label{sec:discussion}
+\noindent\textbf{User Study.}
+We conduct a user study with 30 participants, primarily consisting of university students and academic staff. In each question, participants are presented with videos generated by another method alongside our LeapTalk results, and are asked to select the best one based on four criteria: identity consistency, visual quality, lip-sync accuracy, and overall preference. As summarized in Table~\ref{tab:user}, LeapTalk is consistently preferred across all criteria, indicating stronger perceptual quality in addition to its quantitative performance.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Method} & \textbf{\makecell{Identity\\Cons.}} & \textbf{\makecell{Lip-sync\\Acc.}} & \textbf{\makecell{Visual\\Quality}} & \textbf{\makecell{Overall\\Pref.}} \\
+\midrule
+StableAvatar     & 92.40\% & 93.14\% & 91.25\% & 91.37\% \\
+Echomimic        & 91.26\% & 96.14\% & 94.36\% & 95.11\% \\
+SoulX-FlashHead  & 95.23\% & 92.16\% & 91.89\% & 95.32\% \\
+Hallo3           & 94.81\% & 95.48\% & 96.29\% & 96.21\% \\
+FantasyTalking   & 96.89\% & 93.32\% & 95.36\% & 97.90\% \\
+OmniAvatar       & 95.95\% & 94.31\% & 97.43\% & 95.75\% \\
+\bottomrule
+\end{tabularx}
+\caption{User study results across different evaluation criteria. The table reports the percentage of participants who prefer our method to another method. A higher percentage indicates stronger user preference and better perceived performance.}
+\label{tab:user}
+\end{table}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\centering\arraybackslash}Xcccc@{}}
+\toprule
+\textbf{Autoenc.} & \textbf{Arch.} & 
+\textbf{\makecell{Enc.\\Speed}} & 
+\textbf{\makecell{Dec.\\Speed}} & 
+\textbf{\makecell{Enc.\\Mem.}} & 
+\textbf{\makecell{Dec.\\Mem.}} \\
+\midrule
+WanVAE & Causal Conv3D & 4.17s & 5.26s & 8.495GB & 10.128GB \\
+TAEHV    & Conv2D        & \textbf{0.39s} & \textbf{0.24s} & \textbf{0.008GB} & \textbf{0.411GB} \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{Comparison of autoencoder backbones used in Lite and Pro variants.} Encoding and decoding speeds are measured on video clips of 81 frames under BF16 precision. 
+}
+\label{tab:vae}
+\end{table}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fig/vae.pdf}
+    \caption{Visual comparison across different VAEs.}
+    \label{fig:vae}
+\end{figure}
+\noindent\textbf{Effect of different Autoencoders.}
+As shown in Figure~\ref{fig:vae} and Table~\ref{tab:vae}, TAEHV greatly reduces computation and memory compared with the Conv3D-based WanVAE, while preserving comparable structure, identity, and motion quality under one-step inference. Its main degradation is slight blurriness in fine regions such as lips, which can be alleviated by increasing inference from 1 to 2 steps, indicating a favorable efficiency--quality trade-off for real-time deployment.
+
+\noindent\textbf{Generalization to Diverse Real-World Scenarios.}
+We further evaluate our method under diverse and challenging inputs, including side-view portraits, cartoons, sculptures, and oil paintings. As shown in Figure~\ref{fig:np}, LeapTalk still synthesizes temporally coherent talking-head videos while preserving the reference identity and visual style. This suggests that the bridge-based formulation captures robust identity-motion correspondence beyond canonical frontal face images.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{fig/aaainonphoto.pdf}
+    \caption{Generated results under diverse and challenging input scenarios.}
+    \label{fig:np}
+\end{figure}
+\section{Conclusion}
+We present LeapTalk, a novel framework for real-time, streaming, open-ended talking-head generation. By formulating generation as a Brownian bridge process, it reduces error accumulation and stabilizes long-term synthesis. A heterogeneous DMD scheme with SNR-aligned time transformation and audio-driven CFG augmentation enables effective distillation across mismatched paradigms and high-quality one-step generation. LeapTalk achieves competitive fidelity and lip synchronization at up to 200 FPS, breaking the latency–quality trade-off.
+
+
+\section*{Acknowledgments}
+Thank you for reading these instructions carefully. We look forward to receiving your electronic files!
+
+\bibliography{aaai2027}
+
+% Check whether the conference requires a reproducibility checklist to be included in the paper.
+% If so, you can uncomment the following line and ajust the path to include it.
+% \input{ReproducibilityChecklist.tex}
+
+\end{document}

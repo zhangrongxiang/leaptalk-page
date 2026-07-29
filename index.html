@@ -108,6 +108,14 @@
   <script defer src="static/js/bulma-carousel.min.js"></script>
   <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   
   <!-- Structured Data for Academic Papers -->
   <script type="application/ld+json">
@@ -258,33 +266,10 @@
                     <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding Author.</small></span>
                   </div>
 
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- TODO: Update with your arXiv paper ID -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                    <!-- TODO: Add your supplementary material PDF or remove this section -->
-                    <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>
 
                   <!-- TODO: Replace with your GitHub repository URL -->
                   <span class="link-block">
-                    <a href="https://github.com/YOUR REPO HERE" target="_blank"
+                    <a href="https://github.com/zhangrongxiang/LeapTalk" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fab fa-github"></i>
@@ -323,7 +308,7 @@
       </video>
       <!-- TODO: Replace with your video description -->
       <h2 class="subtitle has-text-centered">
-        Aliquam vitae elit ullamcorper tellus egestas pellentesque. Ut lacus tellus, maximus vel lectus at, placerat pretium mi. Maecenas dignissim tincidunt vestibulum. Sed consequat hendrerit nisl ut maximus. 
+       Real Speed on H200 GPU for streaming generation. LeapTalk demonstrates real-time streaming inference on a single H200 GPU, achieving up to <strong>200 FPS</strong> while preserving excellent video quality.
       </h2>
     </div>
   </div>
@@ -337,9 +322,15 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <!-- TODO: Replace with your paper abstract -->
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin ullamcorper tellus sed ante aliquam tempus. Etiam porttitor urna feugiat nibh elementum, et tempor dolor mattis. Donec accumsan enim augue, a vulputate nisi sodales sit amet. Proin bibendum ex eget mauris cursus euismod nec et nibh. Maecenas ac gravida ante, nec cursus dui. Vivamus purus nibh, placerat ac purus eget, sagittis vestibulum metus. Sed vestibulum bibendum lectus gravida commodo. Pellentesque auctor leo vitae sagittis suscipit.
+            Long-form and real-time talking-head generation remains challenging due to a latency-quality trade-off: inefficient multi-step diffusion prohibits streaming generation, whereas real-time autoregressive approaches suffer from error accumulation and identity drift.
+            To address this drawback, we propose LeapTalk, a novel framework that achieves stable and real-time talking-head generation with a single forward step, scaling to arbitrarily long videos.
+            At the heart of our approach lies a single-step bridge distillation scheme.
+            On the one hand, departing from the conventional <em>noise-to-data</em> paradigm, we introduce a <em>data-to-data</em> transport formulation based on a Brownian bridge.
+            Anchored by a persistent reference, this strategy effectively mitigates identity drift and enhances long-term temporal stability.
+            On the other hand, to enable smooth knowledge transfer from a pre-trained diffusion teacher to the student bridge model, we explore a heterogeneous distillation framework with an SNR-aligned time transformation $\Phi(\tau)$, which bridges the functional discrepancy between the two models.
+            Moreover, we propose an audio-driven classifier-free guidance mechanism to maintain fine-grained lip synchronization under extreme step reduction.
+            Extensive experiments demonstrate that our method achieves high-fidelity and temporally consistent video generation with only <strong>1 step</strong> at up to <strong><em>200 FPS</em></strong>, significantly outperforming existing approaches in both efficiency and stability.
           </p>
         </div>
       </div>
@@ -349,121 +340,47 @@
 <!-- End paper abstract -->
 
 
-<!-- Image carousel -->
+<!-- Brownian Bridge and Bridge Forcing -->
 <section class="hero is-small">
   <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <img src="static/images/carousel1.jpg" alt="First research result visualization" loading="lazy"/>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          First image description.
-        </h2>
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Brownian Bridge and Bridge Forcing</h2>
+      <div class="content has-text-justified">
+        <p>
+          LeapTalk reformulates talking-head generation as reference-anchored <em>data-to-data</em> transport instead of repeatedly reconstructing each autoregressive chunk from Gaussian noise. In Bridge Forcing, the Brownian bridge starts from the persistent reference image $\mathcal{I}$ and moves toward the target frame as $X_t=(1-t)\mathcal{I}+tX_1+\sqrt{t(1-t)}\,\epsilon$, so every streaming chunk remains tied to the same identity while the prefix from the previous chunk preserves motion continuity. This design avoids the error accumulation and identity drift caused by conventional noise-to-data flow matching, enabling stable long-form generation.
+        </p>
       </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel2.jpg" alt="Second research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Second image description.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel3.jpg" alt="Third research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-         Third image description.
-       </h2>
-     </div>
-     <div class="item">
-      <!-- Your image here -->
-      <img src="static/images/carousel4.jpg" alt="Fourth research result visualization" loading="lazy"/>
-      <h2 class="subtitle has-text-centered">
-        Fourth image description.
-      </h2>
+      <figure class="method-figure method-figure-comparison">
+        <img src="static/images/comparison.svg" width="760" height="367" alt="Comparison between conventional flow matching and Bridge Forcing" loading="lazy">
+        <figcaption>Comparison between conventional noise-to-data flow matching and the proposed Bridge Forcing paradigm.</figcaption>
+      </figure>
     </div>
   </div>
-</div>
-</div>
 </section>
-<!-- End image carousel -->
+<!-- End Brownian Bridge and Bridge Forcing -->
 
 
-
-
-<!-- Youtube video -->
+<!-- Distillation Framework -->
 <section class="hero is-small is-light">
   <div class="hero-body">
-    <div class="container">
-      <!-- Paper video. -->
-      <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          
-          <div class="publication-video">
-            <!-- TODO: Replace with your YouTube video ID -->
-            <iframe src="https://www.youtube.com/embed/JkaxUblCGz0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          </div>
-        </div>
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Heterogeneous Distillation Framework</h2>
+      <div class="content has-text-justified">
+        <p>
+          To achieve real-time one-step synthesis, LeapTalk distills a pre-trained flow-matching teacher into a Brownian-bridge student through a heterogeneous DMD framework. Because the teacher and student follow different generative trajectories, the same timestep corresponds to different noise levels; LeapTalk resolves this mismatch with an SNR-aligned time transformation $t=\Phi(\tau)$, allowing both score functions to be evaluated consistently. The framework further introduces audio-driven classifier-free guidance during distillation, preserving fine-grained lip motion and visual fidelity under extreme step reduction.
+        </p>
       </div>
+      <figure class="method-figure method-figure-pipeline">
+        <img src="static/images/pipeline.svg" width="920" height="388" alt="LeapTalk heterogeneous distillation framework" loading="lazy">
+        <figcaption>Distillation pipeline with SNR-aligned time transformation and audio-driven classifier-free guidance.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
-<!-- End youtube video -->
-
-
-<!-- Video carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video1" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel1.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video2">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video2" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel2.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video3">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video3" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel3.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End video carousel -->
+<!-- End Distillation Framework -->
 
 
 
-
-
-
-<!-- Paper poster -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
-
-      <!-- TODO: Replace with your poster PDF -->
-      <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
-          </iframe>
-        
-      </div>
-    </div>
-  </section>
 <!--End paper poster -->
 
 
